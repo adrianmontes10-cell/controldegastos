@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Gastos y Ahorros</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Mis Gastos y Ahorros</h1>
+        <p>Control mensual con gráficos, porcentajes y ahorro inteligente.</p>
+      </div>
+      <button id="resetBtn" class="btn-secondary">Reiniciar datos</button>
+    </header>
+
+    <main>
+      <section class="panel-summary">
+        <article class="card card-primary">
+          <h2>Total Ingresos</h2>
+          <p class="value" id="totalIncome">$0</p>
+        </article>
+        <article class="card card-danger">
+          <h2>Total Gastos</h2>
+          <p class="value" id="totalExpense">$0</p>
+        </article>
+        <article class="card card-success">
+          <h2>Ahorro del mes</h2>
+          <p class="value" id="totalSavings">$0</p>
+        </article>
+        <article class="card card-info">
+          <h2>% Gastado</h2>
+          <p class="value" id="percentSpent">0%</p>
+        </article>
+      </section>
+
+      <section class="panel-inputs">
+        <div class="form-card">
+          <h2>Agregar registro</h2>
+          <form id="entryForm">
+            <label>
+              Tipo
+              <select id="entryType">
+                <option value="income">Ingreso</option>
+                <option value="expense">Gasto</option>
+              </select>
+            </label>
+            <label>
+              Categoría
+              <select id="categorySelect">
+                <optgroup label="Ingresos">
+                  <option value="Sueldo">Sueldo</option>
+                  <option value="Otros Ingresos">Otros Ingresos</option>
+                </optgroup>
+                <optgroup label="Gastos">
+                  <option value="Alimentos">Alimentos</option>
+                  <option value="Transporte">Transporte</option>
+                  <option value="Servicios">Servicios</option>
+                  <option value="Entretenimiento">Entretenimiento</option>
+                  <option value="Salud">Salud</option>
+                  <option value="Otros Gastos">Otros Gastos</option>
+                </optgroup>
+              </select>
+            </label>
+            <label>
+              Monto
+              <input type="number" id="amountInput" min="0" step="0.01" placeholder="0.00" required />
+            </label>
+            <label>
+              Descripción
+              <input type="text" id="descriptionInput" placeholder="Ej. compra en supermercado" />
+            </label>
+            <button type="submit" class="btn-primary">Guardar registro</button>
+          </form>
+        </div>
+
+        <div class="chart-card">
+          <h2>Resumen visual</h2>
+          <div class="chart-group">
+            <div class="chart-box">
+              <canvas id="categoryChart" width="360" height="360"></canvas>
+              <p>Distribución de gastos</p>
+            </div>
+            <div class="chart-box gauge-box">
+              <div class="gauge">
+                <div class="gauge-fill" id="gaugeFill"></div>
+                <div class="gauge-cover">
+                  <span id="gaugeLabel">0%</span>
+                </div>
+              </div>
+              <p>Porcentaje gastado</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-list">
+        <div class="list-card">
+          <h2>Movimientos recientes</h2>
+          <ul id="entryList" class="entry-list"></ul>
+        </div>
+        <div class="details-card">
+          <h2>Detalles por categoría</h2>
+          <div id="categoryDetails" class="category-details"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
